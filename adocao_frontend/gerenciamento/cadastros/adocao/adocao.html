@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Adoções</title>
+    <link rel="stylesheet" href="adocao.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="page-header">
+            <a href="#" class="back-link" onclick="window.location.href='../../gerenciamento.html'">&larr; Voltar ao Painel</a>
+        </header>
+
+        <main class="content">
+            <section class="card header-card">
+                <div class="header-content">
+                    <h1>Gerenciamento de Adoções</h1>
+                    <p>Visualize e gerencie as solicitações de adoção</p>
+                </div>
+                <div class="badge">0 Adoções</div>
+            </section>
+
+            <section class="card adotantes-card">
+                <h2>Solicitações de Adoção</h2>
+
+                <div class="adotante-list">
+                    <!-- Os dados serão carregados dinamicamente pelo JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="fab" aria-label="Ajuda">?</button>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Registro de Adoção</h2>
+                <button class="close-modal-btn" aria-label="Fechar modal">&times;</button>
+            </div>
+
+            <form id="editForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal">Animal <span class="required">*</span></label>
+                        <select id="animal" name="animal" required>
+                            <option value="" disabled selected>Selecione o animal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adotante">Adotante <span class="required">*</span></label>
+                        <select id="adotante" name="adotante" required>
+                            <option value="" disabled selected>Selecione o adotante</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="dataAdocao">Data da Adoção <span class="required">*</span></label>
+                        <input type="date" id="dataAdocao" name="dataAdocao" required>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel close-modal-action">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h2 id="deleteModalTitle">Excluir Registro de Adoção</h2>
+                <button class="close-modal-btn" aria-label="Fechar modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <p id="deleteModalMessage">Tem certeza de que deseja excluir este Registro de Adoção? Esta ação não
+                    pode ser desfeita e removerá o registro permanentemente do sistema.</p>
+                <input type="hidden" id="itemToDeleteId">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel close-modal-action">Cancelar</button>
+                <button type="button" class="btn-delete-confirm">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adocao.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 340px;
+}
+
+.logo-icon {
+    font-size: 32px;
+    color: #4a90e2; 
+    background-color: #e6f0ff;
+    border-radius: 50%;
+    padding: 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.logo-icon::before {
+    content: "🐾";
+}
+
+h2 {
+    font-size: 20px;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+}
+
+.input-label {
+    font-size: 13px;
+    color: #333333;
+    font-weight: bold;
+    margin-top: 5px;
+    margin-bottom: 3px;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f0f4f8;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #555555;
+    outline: none;
+    transition: background-color 0.2s;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    background-color: #e6eef5;
+}
+
+.submit-button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #3a7bd2;
+}
+
+.account-links {
+    font-size: 13px;
+    color: #666666;
+    margin-top: 10px;
+}
+
+.account-links p {
+    margin: 5px 0;
+}
+
+.account-links a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.account-links a:hover {
+    text-decoration: underline;
+}
+
+.home-link {
+    margin-top: 15px !important;
+}

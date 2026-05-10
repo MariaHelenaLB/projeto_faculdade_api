@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Adotantes</title>
+    <link rel="stylesheet" href="adotantes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="page-header">
+            <a href="#" class="back-link" onclick="window.location.href='../../gerenciamento.html'">&larr; Voltar ao Painel</a>
+        </header>
+
+        <main class="content">
+            <section class="card header-card">
+                <div class="header-content">
+                    <h1>Gerenciamento de Adotantes</h1>
+                    <p>Visualize e gerencie os adotantes cadastrados na plataforma</p>
+                </div>
+                <div class="badge">0 Adotantes</div>
+            </section>
+
+            <section class="card adotantes-card">
+                <h2>Adotantes Cadastrados</h2>
+
+                <div class="adotante-list">
+                    <!-- Os dados serão carregados dinamicamente pelo JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="fab" aria-label="Ajuda">?</button>
+
+    <div id="editAdotanteModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Adotante</h2>
+                <button class="close-modal-btn" aria-label="Fechar modal">&times;</button>
+            </div>
+
+            <form id="editAdotanteForm">
+                <input type="hidden" id="adotanteId" name="id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nomeCompleto">Nome Completo <span class="required">*</span></label>
+                        <input type="text" id="nomeCompleto" name="nomeCompleto" placeholder="Nome Completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAdotante">E-mail <span class="required">*</span></label>
+                        <input type="email" id="emailAdotante" name="emailAdotante" placeholder="email@exemplo.com"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefoneAdotante">Telefone <span class="required">*</span></label>
+                        <input type="text" id="telefoneAdotante" name="telefoneAdotante" placeholder="(XX) XXXXX-XXXX"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enderecoAdotante">Endereço <span class="required">*</span></label>
+                        <input type="text" id="enderecoAdotante" name="enderecoAdotante"
+                            placeholder="Rua, número - Cidade, UF" required>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel close-modal-action">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h2 id="deleteModalTitle">Excluir Adotante</h2>
+                <button class="close-modal-btn" aria-label="Fechar modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <p id="deleteModalMessage">Tem certeza de que deseja excluir este adotante? Esta ação não pode ser
+                    desfeita e removerá o usuário permanentemente do sistema.</p>
+                <input type="hidden" id="itemToDeleteId">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel close-modal-action">Cancelar</button>
+                <button type="button" class="btn-delete-confirm">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adotantes.js"></script>
+
+</body>
+
+</html>

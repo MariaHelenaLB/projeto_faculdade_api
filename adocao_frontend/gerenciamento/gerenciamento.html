@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da ONG</title>
+    <link rel="stylesheet" href="gerenciamento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <div class="dashboard-container">
+
+            <header class="header">
+                <div class="logo-container">
+                    <i class="fa-solid fa-paw logo-icon"></i>
+                    <span class="logo-id">Nome da ONG Cadastrada</span>
+                </div>
+                <div class="user-actions" onclick="fazerLogout()">
+                    <i class="fa-solid fa-arrow-right-from-bracket icon-sair"></i>
+                    <span class="sair-text">Sair</span>
+                </div>
+            </header>
+
+            <main class="main-content">
+
+                <section class="main-actions-tabs">
+                    <button class="action-tab active-tab"
+                        onclick="window.location.href='cadastros/animais/animais.html'">
+                        <i class="fa-solid fa-plus tab-icon"></i>
+                        Adicionar Novo Animal
+                    </button>
+
+                    <div class="action-tab inactive-tab"
+                        onclick="window.location.href='cadastros/adocao/adocao.html'">
+                        <i class="fa-regular fa-file-lines tab-icon"></i>
+                        Gerenciar Adoções
+                    </div>
+
+                    <div class="action-tab inactive-tab"
+                        onclick="window.location.href='cadastros/adotantes/adotantes.html'">
+                        <i class="fa-solid fa-users tab-icon"></i>
+                        Gerenciar Adotantes
+                    </div>
+                </section>
+
+                <section class="animals-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Animais Cadastrados</h2>
+                        <span class="total-count">0 Total</span>
+                    </div>
+
+                    <div class="panel-content">
+                        <!-- Os animais serão carregados dinamicamente aqui -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="editAnimalModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Animal</h2>
+                <button class="close-modal-btn" aria-label="Fechar modal">&times;</button>
+            </div>
+
+            <form id="editAnimalForm">
+                <input type="hidden" id="animalId" name="id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editNome">Nome do Animal *</label>
+                        <input type="text" id="editNome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEspecie">Espécie *</label>
+                        <select id="editEspecie" name="especie" required>
+                            <option value="cachorro">Cachorro</option>
+                            <option value="gato">Gato</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editRaca">Raça *</label>
+                        <input type="text" id="editRaca" name="raca" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editIdade">Idade *</label>
+                        <input type="text" id="editIdade" name="idade" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPorte">Porte *</label>
+                        <select id="editPorte" name="porte" required>
+                            <option value="pequeno">Pequeno</option>
+                            <option value="medio">Médio</option>
+                            <option value="grande">Grande</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSexo">Sexo *</label>
+                        <select id="editSexo" name="sexo" required>
+                            <option value="macho">Macho</option>
+                            <option value="femea">Fêmea</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editSaude">Estado de Saúde *</label>
+                        <select id="editSaude" name="saude" required>
+                            <option value="otimo">Ótimo</option>
+                            <option value="bom">Bom</option>
+                            <option value="cuidado">Em tratamento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Status *</label>
+                        <select id="editStatus" name="status" required>
+                            <option value="disponivel">Disponível</option>
+                            <option value="reservado">Reservado</option>
+                            <option value="adotado">Adotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescricao">Descrição *</label>
+                    <textarea id="editDescricao" name="descricao" rows="3" required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel close-modal-action">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="gerenciamento.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Novo Animal</title>
+    <link rel="stylesheet" href="animais.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <a href="#" class="back-link" onclick="window.location.href='../../gerenciamento.html'">← Voltar ao
+                Painel</a>
+            <h1>Cadastrar Novo Animal</h1>
+        </header>
+
+        <main class="form-card">
+            <form action="#" method="POST">
+
+                <div class="form-group-row">
+                    <div class="form-field">
+                        <label for="nome">Nome do Animal *</label>
+                        <input type="text" id="nome" name="nome" placeholder="ex: Max" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="especie">Espécie *</label>
+                        <select id="especie" name="especie" required>
+                            <option value="">Selecione a espécie</option>
+                            <option value="cachorro">Cachorro</option>
+                            <option value="gato">Gato</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-field">
+                        <label for="raca">Raça *</label>
+                        <input type="text" id="raca" name="raca" placeholder="ex: Labrador, SRD" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="idade">Idade *</label>
+                        <input type="text" id="idade" name="idade" placeholder="ex: 2 anos, 6 meses" required>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-field">
+                        <label for="porte">Porte *</label>
+                        <select id="porte" name="porte" required>
+                            <option value="">Selecione o porte</option>
+                            <option value="pequeno">Pequeno</option>
+                            <option value="medio">Médio</option>
+                            <option value="grande">Grande</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="sexo">Sexo *</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Selecione o sexo</option>
+                            <option value="macho">Macho</option>
+                            <option value="femea">Fêmea</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-field">
+                        <label for="saude">Estado de Saúde *</label>
+                        <select id="saude" name="saude" required>
+                            <option value="">Selecione o estado</option>
+                            <option value="otimo">Ótimo</option>
+                            <option value="bom">Bom</option>
+                            <option value="cuidado">Em tratamento</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="adocao">Status de Adoção *</label>
+                        <select id="adocao" name="adocao" required>
+                            <option value="disponivel">Disponível</option>
+                            <option value="reservado">Reservado</option>
+                            <option value="adotado">Adotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="descricao">Descrição *</label>
+                    <textarea id="descricao" name="descricao" rows="3"
+                        placeholder="Descreva a personalidade, comportamento e requisitos especiais do animal..."
+                        required></textarea>
+                </div>
+
+                <div class="form-field full-width file-upload">
+                    <label for="foto">Foto</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="foto" name="foto" class="hidden-input">
+                        <label for="foto" class="file-label">Escolher arquivo</label>
+                        <span class="file-name">Nenhum arquivo escolhido</span>
+                        <span class="upload-icon">↑</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn secondary"
+                        onclick="window.location.href='../../gerenciamento.html'">Cancelar</button>
+                    <button type="submit" class="btn primary">Cadastrar Animal</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="animais.js"></script>
+</body>
+
+</html>
